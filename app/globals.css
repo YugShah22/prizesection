@@ -1,26 +1,201 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ededed;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Iron Man animations ─────────────────────────────────── */
+
+@keyframes ironman-rise {
+  0% {
+    transform: translateY(120vh) scale(0.5);
+    opacity: 0;
+    filter: blur(10px);
+  }
+  15% {
+    opacity: 1;
+    filter: blur(5px);
+  }
+  70% {
+    transform: translateY(10px) scale(1.06);
+    filter: blur(2px);
+  }
+  85% {
+    transform: translateY(-12px) scale(1.02);
+    filter: blur(0px);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes repulsor-blast {
+  0% {
+    transform: translateX(-50%) scale(0.3);
+    opacity: 1;
+  }
+  60% {
+    transform: translateX(-50%) scale(2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(-50%) scale(3.5);
+    opacity: 0;
+  }
+}
+
+@keyframes shockwave-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(5);
+    opacity: 0;
+  }
+}
+
+@keyframes arc-reactor-pulse {
+  0%, 100% {
+    box-shadow: 0 0 6px #93c5fd, 0 0 14px #60a5fa, 0 0 28px #3b82f6;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    box-shadow: 0 0 12px #bfdbfe, 0 0 28px #93c5fd, 0 0 56px #60a5fa;
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 1;
+  }
+}
+
+/* ─── Thor animations ─────────────────────────────────────── */
+
+@keyframes lightning-bolt {
+  0% {
+    stroke-dashoffset: 500;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes thunder-flash {
+  0%   { opacity: 0; }
+  8%   { opacity: 0.95; }
+  22%  { opacity: 0.35; }
+  40%  { opacity: 0.8; }
+  58%  { opacity: 0.15; }
+  72%  { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+@keyframes thor-materialize {
+  0% {
+    opacity: 0;
+    filter: blur(24px) brightness(5);
+    transform: scale(0.35);
+  }
+  30% {
+    opacity: 0.55;
+    filter: blur(12px) brightness(2.5);
+    transform: scale(0.75);
+  }
+  65% {
+    opacity: 0.9;
+    filter: blur(4px) brightness(1.4);
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0) brightness(1);
+    transform: scale(1);
+  }
+}
+
+/* ─── Captain America animations ─────────────────────────── */
+
+@keyframes shield-orbit {
+  0%   { transform: translate(110vw, 0)      rotateZ(0deg); }
+  10%  { transform: translate(85vw,  -52vh)  rotateZ(360deg); }
+  22%  { transform: translate(0vw,   -62vh)  rotateZ(720deg); }
+  35%  { transform: translate(-82vw, -48vh)  rotateZ(1080deg); }
+  48%  { transform: translate(-92vw,  8vh)   rotateZ(1440deg); }
+  60%  { transform: translate(-72vw,  58vh)  rotateZ(1800deg); }
+  72%  { transform: translate(8vw,    62vh)  rotateZ(2070deg); }
+  82%  { transform: translate(48vw,   32vh)  rotateZ(2200deg); }
+  90%  { transform: translate(18vw,   12vh)  rotateZ(2290deg); }
+  96%  { transform: translate(4vw,    3vh)   rotateZ(2330deg); }
+  100% { transform: translate(0,      0)     rotateZ(2340deg); }
+}
+
+@keyframes vibranium-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+    border-width: 4px;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(6);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* ─── Pedestal & shared ───────────────────────────────────── */
+
+@keyframes pedestal-glow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scaleX(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.08);
+  }
+}
+
+/* ─── Trophy card hover effects ─────────────────────────── */
+
+.trophy-card {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.trophy-ironman.placed:hover {
+  box-shadow: 0 0 30px #ef4444, 0 0 60px #f59e0b, 0 0 90px #dc2626 !important;
+  transform: scale(1.05);
+}
+
+.trophy-thor.placed:hover {
+  box-shadow: 0 0 30px #3b82f6, 0 0 60px #e0f2fe, 0 0 90px #60a5fa !important;
+  transform: scale(1.05);
+}
+
+.trophy-cap.placed:hover {
+  box-shadow: 0 0 30px #1d4ed8, 0 0 60px #bfdbfe, 0 0 90px #2563eb !important;
+  transform: scale(1.05);
 }
